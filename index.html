@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivatie Toolkit</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #1f2937;
+            background: #f9fafb;
+        }
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 24px;
+            background: white;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            margin-top: 16px;
+            padding: 12px;
+            background: #dbeafe;
+            border-radius: 8px;
+        }
+        .progress-text {
+            font-size: 14px;
+            color: #1e40af;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .tab-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+        }
+        .tab-button:hover {
+            background: #f9fafb;
+            color: #1f2937;
+        }
+        .tab-button.active {
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-color: #93c5fd;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .strategy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .strategy-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            transition: background-color 0.2s;
+        }
+        .strategy-item:hover {
+            background: #f9fafb;
+        }
+        .strategy-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .strategy-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-top: 4px;
+            cursor: pointer;
+            color: #2563eb;
+        }
+        .strategy-content {
+            flex: 1;
+        }
+        .strategy-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .strategy-title.completed {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+        .strategy-description {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .strategy-tip {
+            padding: 8px;
+            background: #fefce8;
+            border-left: 4px solid #eab308;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #92400e;
+        }
+        .custom-goals {
+            margin-top: 32px;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        .custom-goals h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .goal-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .goal-input input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+        }
+        .goal-input input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 1px #2563eb;
+        }
+        .goal-input button {
+            padding: 8px 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .goal-input button:hover {
+            background: #1d4ed8;
+        }
+        .goal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .goal-item.completed span {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+        .quick-start {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f0fdf4;
+            border-radius: 8px;
+        }
+        .quick-start h3 {
+            font-weight: 500;
+            color: #166534;
+            margin-bottom: 8px;
+        }
+        .quick-start p {
+            font-size: 14px;
+            color: #166534;
+        }
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+        .icon-lg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Motivatie Toolkit</h1>
+            <p style="color: #6b7280;">Strategieën voor lage werkdruk en weinig begeleiding</p>
+            <div class="progress-bar">
+                <div class="progress-text">
+                    <strong>Voortgang:</strong> <span id="progress-count">0</span> van <span id="total-strategies">12</span> strategieën uitgeprobeerd
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="structure">
+                <i data-lucide="target" class="icon"></i>
+                Zelf Structuur Creëren
+            </button>
+            <button class="tab-button" data-tab="engagement">
+                <i data-lucide="lightbulb" class="icon"></i>
+                Betrokkenheid Verhogen
+            </button>
+            <button class="tab-button" data-tab="accountability">
+                <i data-lucide="users" class="icon"></i>
+                Verantwoording & Feedback
+            </button>
+        </div>
+
+        <div id="structure" class="tab-content active">
+            <h2 class="section-title">
+                <i data-lucide="target" class="icon-lg"></i>
+                Zelf Structuur Creëren
+            </h2>
+            <div class="strategy-list">
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="daily-goals"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Dagelijkse mini-doelen stellen</h4>
+                            <p class="strategy-description">Elke ochtend 2-3 concrete kleine doelen voor die dag opschrijven</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Start klein: "Vandaag ga ik die ene email versturen en dat rapport beginnen"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="time-blocks"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Tijd in blokken verdelen</h4>
+                            <p class="strategy-description">Je dag opdelen in vaste blokken, ook al heb je geen deadlines</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> 9-11u: project X, 11-12u: administratie, 14-16u: nieuwe taken verkennen
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="artificial-deadlines"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Kunstmatige deadlines maken</h4>
+                            <p class="strategy-description">Jezelf deadlines opleggen en die serieus nemen</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Vertel een collega wanneer je iets af wilt hebben - sociale druk helpt!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="weekly-review"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Wekelijkse evaluatie</h4>
+                            <p class="strategy-description">Elke vrijdag: wat heb je bereikt en wat wil je volgende week?</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Vier je kleine successen - ook die tellen!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="engagement" class="tab-content">
+            <h2 class="section-title">
+                <i data-lucide="lightbulb" class="icon-lg"></i>
+                Betrokkenheid Verhogen
+            </h2>
+            <div class="strategy-list">
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="own-projects"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Eigen projecten voorstellen</h4>
+                            <p class="strategy-description">Bedenk verbeteringen of nieuwe initiatieven die je interessant vindt</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Vraag je manager: "Mag ik eens kijken naar hoe we X kunnen verbeteren?"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="skill-development"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Nieuwe vaardigheden ontwikkelen</h4>
+                            <p class="strategy-description">Gebruik de rustige tijd om jezelf te ontwikkelen</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Online cursussen, certificaten, of nieuwe tools leren tijdens rustige momenten
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="process-improvement"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Processen analyseren en verbeteren</h4>
+                            <p class="strategy-description">Kijk kritisch naar hoe dingen nu gaan en bedenk verbeteringen</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Documenteer wat je vindt - dit toont proactiviteit aan je manager
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="knowledge-sharing"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Kennis delen met collega's</h4>
+                            <p class="strategy-description">Organiseer informele kennissessies of help anderen</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Dit creëert sociale verbinding én geeft je een doel
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="accountability" class="tab-content">
+            <h2 class="section-title">
+                <i data-lucide="users" class="icon-lg"></i>
+                Verantwoording & Feedback
+            </h2>
+            <div class="strategy-list">
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="regular-checkins"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Regelmatige check-ins vragen</h4>
+                            <p class="strategy-description">Zelf wekelijkse korte meetings met je manager inplannen</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> "Kunnen we elke week even 15 minuten spreken over mijn voortgang?"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="progress-updates"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Proactief updates geven</h4>
+                            <p class="strategy-description">Stuur wekelijks een kort overzicht van wat je hebt gedaan</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Email met 3 bullets: gedaan, bezig mee, plan voor volgende week
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="peer-buddy"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Werkbuddy zoeken</h4>
+                            <p class="strategy-description">Collega vinden om elkaars voortgang te bespreken</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Informeel: "Zullen we elkaars accountability partner zijn?"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="strategy-item">
+                    <div class="strategy-header">
+                        <i data-lucide="circle" class="strategy-checkbox" data-strategy="visible-goals"></i>
+                        <div class="strategy-content">
+                            <h4 class="strategy-title">Doelen zichtbaar maken</h4>
+                            <p class="strategy-description">Je doelen delen met anderen zodat ze ernaar kunnen vragen</p>
+                            <div class="strategy-tip">
+                                💡 <strong>Tip:</strong> Hang een planning op je bureau of deel het in een teamchat
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="custom-goals">
+            <h3>
+                <i data-lucide="plus" class="icon"></i>
+                Mijn Persoonlijke Doelen
+            </h3>
+            <div class="goal-input">
+                <input type="text" id="new-goal" placeholder="Voeg een persoonlijk doel toe...">
+                <button onclick="addGoal()">Toevoegen</button>
+            </div>
+            <div id="goal-list" class="goal-list"></div>
+        </div>
+
+        <div class="quick-start">
+            <h3>🚀 Snelle Start</h3>
+            <p>Begin vandaag met <strong>één strategie</strong> uit elk tabblad. Niet alles tegelijk - dat is overweldigend. Kies wat het meest aanspreekt en probeer het een week uit.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Load saved data
+        let completedStrategies = JSON.parse(localStorage.getItem('completedStrategies') || '[]');
+        let customGoals = JSON.parse(localStorage.getItem('customGoals') || '[]');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            loadGoals();
+            restoreCompletedStrategies();
+            
+            // Tab functionality
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    showTab(tabId);
+                });
+            });
+
+            // Strategy checkboxes
+            document.querySelectorAll('.strategy-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('click', function() {
+                    const strategyId = this.dataset.strategy;
+                    toggleStrategy(strategyId, this);
+                });
+            });
+
+            // Goal input
+            document.getElementById('new-goal').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addGoal();
+                }
+            });
+        });
+
+        function showTab(tabId) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab and content
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function toggleStrategy(strategyId, element) {
+            const isCompleted = completedStrategies.includes(strategyId);
+            
+            if (isCompleted) {
+                // Remove from completed
+                completedStrategies = completedStrategies.filter(id => id !== strategyId);
+                element.setAttribute('data-lucide', 'circle');
+                element.parentElement.querySelector('.strategy-title').classList.remove('completed');
+            } else {
+                // Add to completed
+                completedStrategies.push(strategyId);
+                element.setAttribute('data-lucide', 'check-circle');
+                element.parentElement.querySelector('.strategy-title').classList.add('completed');
+            }
+            
+            localStorage.setItem('completedStrategies', JSON.stringify(completedStrategies));
+            updateProgress();
+            lucide.createIcons();
+        }
+
+        function restoreCompletedStrategies() {
+            completedStrategies.forEach(strategyId => {
+                const checkbox = document.querySelector(`[data-strategy="${strategyId}"]`);
+                if (checkbox) {
+                    checkbox.setAttribute('data-lucide', 'check-circle');
+                    checkbox.parentElement.querySelector('.strategy-title').classList.add('completed');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function updateProgress() {
+            document.getElementById('progress-count').textContent = completedStrategies.length;
+        }
+
+        function addGoal() {
+            const input = document.getElementById('new-goal');
+            const goalText = input.value.trim();
+            
+            if (goalText) {
+                const goal = {
+                    id: Date.now(),
+                    text: goalText,
+                    completed: false
+                };
+                
+                customGoals.push(goal);
+                localStorage.setItem('customGoals', JSON.stringify(customGoals));
+                input.value = '';
+                loadGoals();
+            }
+        }
+
+        function toggleGoal(goalId) {
+            const goal = customGoals.find(g => g.id === goalId);
+            if (goal) {
+                goal.completed = !goal.completed;
+                localStorage.setItem('customGoals', JSON.stringify(customGoals));
+                loadGoals();
+            }
+        }
+
+        function loadGoals() {
+            const goalList = document.getElementById('goal-list');
+            goalList.innerHTML = '';
+            
+            customGoals.forEach(goal => {
+                const goalItem = document.createElement('div');
+                goalItem.className = `goal-item ${goal.completed ? 'completed' : ''}`;
+                goalItem.innerHTML = `
+                    <i data-lucide="${goal.completed ? 'check-circle' : 'circle'}" 
+                       class="strategy-checkbox" 
+                       style="color: #2563eb; cursor: pointer;"
+                       onclick="toggleGoal(${goal.id})"></i>
+                    <span>${goal.text}</span>
+                `;
+                goalList.appendChild(goalItem);
+            });
+            
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
